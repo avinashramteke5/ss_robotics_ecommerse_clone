@@ -2,7 +2,8 @@
 import axios from 'axios';
 
 const API = axios.create({
-  baseURL:'https://4b0926e9-9bf9-4356-8fda-d07538876873-00-3d2g23pbmlfua.sisko.replit.dev/',
+  // baseURL:'http://localhost:5000/api',
+  baseURL:'http://31.97.226.122/api',
   withCredentials: true,
 });
 

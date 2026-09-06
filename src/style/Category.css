@@ -1,0 +1,84 @@
+.category-page {
+  padding: 2rem;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  min-height: 100vh;
+}
+
+.category-page h2 {
+  margin-bottom: 2rem;
+  font-size: 2rem;
+  font-weight: bold;
+  color: var(--text-color);
+  text-align: center;
+  text-transform: capitalize;
+}
+
+/* Product Grid */
+.product-list-category {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+
+/* Product Card (now Link) */
+.product-card {
+  background: var(--card-bg);
+  box-shadow: var(--card-shadow);
+  border-radius: 12px;
+  padding: 1rem;
+  text-align: center;
+  position: relative;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  text-decoration: none; /* remove link underline */
+  color: inherit; /* inherit text color */
+  display: block;
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+}
+
+.product-card img {
+  max-width: 100%;
+  height: 180px;
+  object-fit: contain;
+  border-radius: 8px;
+  margin-bottom: 0.5rem;
+}
+
+.product-card h3 {
+  margin: 0.5rem 0;
+  font-size: 1.1rem;
+  color: var(--text-color);
+}
+
+.product-card p {
+  font-size: 1rem;
+  font-weight: bold;
+  color: var(--text-color);
+}
+
+/* Discount Badge */
+.discount-badge {
+  background: crimson;
+  color: #fff;
+  padding: 0.3rem 0.6rem;
+  font-size: 0.8rem;
+  font-weight: bold;
+  border-radius: 8px;
+  position: absolute;
+  top: 10px;
+  left: 10px;
+}
+
+/* No Products Message */
+.category-page .no-results {
+  text-align: center;
+  font-size: 1.1rem;
+  color: var(--muted-text);
+  margin-top: 2rem;
+}

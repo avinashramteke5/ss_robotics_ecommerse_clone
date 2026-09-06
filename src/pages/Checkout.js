@@ -1,4 +1,4 @@
-import React, { useState, useContext } from 'react';
+import React, { useState, useMemo, useContext } from 'react';
 import { useCart } from '../context/CartContext';
 import { AuthContext } from '../context/AuthContext';
 import { useNavigate } from 'react-router-dom';
@@ -38,20 +38,52 @@ export default function Checkout() {
     return 600;
   };
 
-  const maxShippingDiscountPercent = Math.max(...cart.map(item => parseFloat(item.discount) || 0));
+  // const maxShippingDiscountPercent = Math.max(...cart.map(item => parseFloat(item.discount) || 0));
+  // const totalWeight = cart.reduce((sum, item) => {
+  //   return sum + item.qty * (item.weightPerUnit || 0);
+  // }, 0);
+  // const rawShipping = calculateShipping(totalWeight);
+
+  // const effectiveShippingDiscount = promoDiscount > 0 ? promoDiscount : maxShippingDiscountPercent;
+  // const shippingDiscount = (rawShipping * effectiveShippingDiscount) / 100;
+  // const discountedShipping = +(rawShipping - shippingDiscount).toFixed(2);
+
+  // const subtotal = cart.reduce((sum, item) => {
+  //   return sum + item.price * item.qty;
+  // }, 0);
+
+  // const total = subtotal + discountedShipping;
+
+
+  // 1. Calculate raw shipping cost from total weight
   const totalWeight = cart.reduce((sum, item) => {
     return sum + item.qty * (item.weightPerUnit || 0);
   }, 0);
   const rawShipping = calculateShipping(totalWeight);
 
-  const effectiveShippingDiscount = promoDiscount > 0 ? promoDiscount : maxShippingDiscountPercent;
+  // 2. Determine the higher between product discount and promo, capped at 100%
+  const maxShippingDiscountPercent = Math.max(...cart.map(item => parseFloat(item.discount) || 0));
+  // const effectiveShippingDiscount = Math.min(
+  //   promoDiscount > 0 ? promoDiscount : maxShippingDiscountPercent,
+  //   100 // Cap the discount to max 100%
+  // );
+
+
+  const effectiveShippingDiscount = Math.min(
+    maxShippingDiscountPercent + promoDiscount,
+    100
+  );
+
+  // 3. Apply the full discount on the original shipping (not a discounted one)
   const shippingDiscount = (rawShipping * effectiveShippingDiscount) / 100;
   const discountedShipping = +(rawShipping - shippingDiscount).toFixed(2);
 
+  // 4. Subtotal from products (no discount on product price here)
   const subtotal = cart.reduce((sum, item) => {
     return sum + item.price * item.qty;
   }, 0);
 
+  // 5. Final total
   const total = subtotal + discountedShipping;
 
   const applyPromo = async () => {
@@ -61,6 +93,10 @@ export default function Checkout() {
       setPromoDiscount(discount);
       setPromoError('');
       setPromoSuccess(`🎉 Promo Applied! ${discount}% OFF on shipping.`);
+      console.log(discountedShipping)
+      // const discountedShipping = effectiveShippingDiscount/100 - discountedShipping
+
+      console.log(effectiveShippingDiscount)
     } catch (err) {
       setPromoDiscount(0);
       setPromoSuccess('');
@@ -68,9 +104,84 @@ export default function Checkout() {
     }
   };
 
+  const finalShipping = useMemo(() => {
+    return +(rawShipping * (1 - discountedShipping / 100) * (1 - promoDiscount / 100)).toFixed(2);
+  }, [rawShipping, discountedShipping, promoDiscount]);
+
+
+  // const handleOrderSubmit = async () => {
+  //   try {
+  //     setLoading(true);
+
+  //     const orderPayload = {
+  //       products: cart.map(item => {
+  //         const discount = parseFloat(item.discount) || 0;
+  //         const expiryDate = item.discountExpiry ? new Date(item.discountExpiry) : null;
+  //         const isDiscountValid = discount > 0 && (!expiryDate || currentDate <= expiryDate);
+  //         const weight = item.qty * (item.weightPerUnit || 0);
+  //         // const shipping = calculateShipping(weight); //This prevents from saving the actual discounted value 
+
+  //         return {
+  //           productId: item._id,
+  //           name: item.name,
+  //           quantity: item.qty,
+  //           weight,
+  //           price: item.price,
+  //           originalPrice: item.price,
+  //           discount: isDiscountValid ? discount : 0,
+  //           // shipping
+  //         };
+  //       }),
+  //       txnId,
+  //       amount: total,
+  //       shipping: discountedShipping,
+  //       promoCode,
+  //       address
+  //     };
+
+  //     const res = await API.post('/orders', orderPayload, {
+  //       headers: { Authorization: `Bearer ${user.token}` }
+  //     });
+
+  //     setInvoiceUrl(res.data.invoiceUrl);
+  //     clearCart();
+  //     alert("✅ Order placed successfully! Invoice sent to your email.");
+  //     setTimeout(() => navigate('/'), 10000);
+  //   } catch (err) {
+  //     console.error("❌ Order failed", err);
+  //     alert("Something went wrong. Try again.");
+  //   } finally {
+  //     setLoading(false);
+  //   }
+  // };
+
   const handleOrderSubmit = async () => {
     try {
       setLoading(true);
+
+      // //  Recalculate using latest promoDiscount
+      // const totalWeight = cart.reduce((sum, item) => {
+      //   return sum + item.qty * (item.weightPerUnit || 0);
+      // }, 0);
+
+      // const rawShipping = calculateShipping(totalWeight);
+      // const maxShippingDiscountPercent = Math.max(...cart.map(item => parseFloat(item.discount) || 0));
+
+      // const effectiveShippingDiscount = Math.min(
+      //   maxShippingDiscountPercent + promoDiscount,
+      //   100
+      // );
+
+      // const shippingDiscount = (rawShipping * effectiveShippingDiscount) / 100;
+      // const discountedShipping = +(rawShipping - shippingDiscount).toFixed(2);
+
+      // const subtotal = cart.reduce((sum, item) => {
+      //   return sum + item.price * item.qty;
+      // }, 0);
+
+      // const total = subtotal + discountedShipping;
+      console.log("Raw Shipping, discountedShipping, promoDiscount", rawShipping, discountedShipping, promoDiscount)
+      console.log(finalShipping)
 
       const orderPayload = {
         products: cart.map(item => {
@@ -78,7 +189,6 @@ export default function Checkout() {
           const expiryDate = item.discountExpiry ? new Date(item.discountExpiry) : null;
           const isDiscountValid = discount > 0 && (!expiryDate || currentDate <= expiryDate);
           const weight = item.qty * (item.weightPerUnit || 0);
-          const shipping = calculateShipping(weight);
 
           return {
             productId: item._id,
@@ -87,20 +197,24 @@ export default function Checkout() {
             weight,
             price: item.price,
             originalPrice: item.price,
-            discount: isDiscountValid ? discount : 0,
-            shipping
+            discount: isDiscountValid ? discount : 0
           };
         }),
         txnId,
         amount: total,
         shipping: discountedShipping,
         promoCode,
+        promoDiscountPercent: promoDiscount, //  Add this
+        rawShipping,                         //  Add original shipping price
         address
       };
+
+      console.log(orderPayload)
 
       const res = await API.post('/orders', orderPayload, {
         headers: { Authorization: `Bearer ${user.token}` }
       });
+
 
       setInvoiceUrl(res.data.invoiceUrl);
       clearCart();
@@ -113,6 +227,7 @@ export default function Checkout() {
       setLoading(false);
     }
   };
+
 
   return (
     <div className={`checkout-container ${darkMode ? 'dark' : 'light'}`}>
@@ -200,7 +315,7 @@ export default function Checkout() {
             {invoiceUrl && (
               <div className="invoice-section">
                 <a
-                  href={`http://localhost:5000${invoiceUrl}`}
+                  href={`http://31.97.226.122${invoiceUrl}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   download
@@ -209,6 +324,7 @@ export default function Checkout() {
                 </a>
               </div>
             )}
+
           </>
         )}
       </div>

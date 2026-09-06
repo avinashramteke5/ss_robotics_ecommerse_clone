@@ -29,9 +29,9 @@ const Footer = () => {
 
         <div className="footer-section contact">
           <h3>Contact</h3>
-          <p>📍 Sector 62, Noida, India</p>
-          <p>📞 +91 9876543210</p>
-          <p>✉️ ssrobotics@email.com</p>
+          <p>📍 SS Robotics yadunandan nagar tifra bilaspur</p>
+          <p>📞 +91 88188 87990</p>
+          <p>✉️ ssrobotics.2002@gmail.com</p>
         </div>
       </div>
       <div className="footer-bottom">

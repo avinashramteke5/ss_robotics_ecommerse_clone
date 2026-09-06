@@ -131,6 +131,27 @@ export default function Home() {
   const { darkMode } = useTheme();
   const { reloadBanner } = useBanner();
 
+  const [categoryLabels, setCategoryLabels] = useState({});
+  const [searchQueries, setSearchQueries] = useState({});
+
+  // Fetch category labels
+  useEffect(() => {
+    const fetchCategoryLabels = async () => {
+      try {
+        const res = await API.get('/categories');
+        const labelMap = {};
+        res.data.forEach(cat => {
+          labelMap[cat.name] = cat.label;
+        });
+        setCategoryLabels(labelMap);
+      } catch (err) {
+        console.error("Failed to fetch category labels", err);
+      }
+    };
+    fetchCategoryLabels();
+  }, []);
+
+  // Dark/Light theme CSS variables
   useEffect(() => {
     const root = document.documentElement;
     root.style.setProperty('--bg-color', darkMode ? '#0B0F1A' : '#FFFFFF');
@@ -141,6 +162,7 @@ export default function Home() {
     root.style.setProperty('--offline-bg', darkMode ? '#111' : '#f2f2f2');
   }, [darkMode]);
 
+  // Fetch products and banners
   useEffect(() => {
     const fetchContent = async () => {
       try {
@@ -165,6 +187,7 @@ export default function Home() {
     fetchContent();
   }, [reloadBanner]);
 
+  // Group products by category
   const groupedProducts = products.reduce((acc, product) => {
     const category = product.category || 'Uncategorized';
     if (!acc[category]) acc[category] = [];
@@ -172,12 +195,45 @@ export default function Home() {
     return acc;
   }, {});
 
+  // Handle category-wise search input
+  const handleSearchChange = (category, value) => {
+    setSearchQueries(prev => ({ ...prev, [category]: value }));
+  };
+
+  // Make product cards clickable
+  useEffect(() => {
+    const cards = document.querySelectorAll('.product-card');
+
+    const handleClick = (e, card) => {
+      if (e.target.tagName.toLowerCase() === 'a' || e.target.closest('a') || e.target.tagName.toLowerCase() === 'button') return;
+      const link = card.querySelector('a');
+      if (link) {
+        window.location.href = link.href;
+      }
+    };
+
+    cards.forEach(card => {
+      const bound = (e) => handleClick(e, card);
+      card.addEventListener('click', bound);
+      card._boundClick = bound;
+    });
+
+    return () => {
+      cards.forEach(card => {
+        if (card._boundClick) {
+          card.removeEventListener('click', card._boundClick);
+          delete card._boundClick;
+        }
+      });
+    };
+  }, [products]);
+
   return (
     <div className="home-container">
       {/* Banner Carousel */}
       {banners.length > 0 && (
         <div className="carousel-container">
-          <div className="carousel-track" style={{ width: `${banners.length * 100}%` }}>
+          <div className="carousel-track">
             {banners.map((image, index) => (
               <img
                 key={index}
@@ -193,46 +249,81 @@ export default function Home() {
       {/* Hero Section */}
       <section className="hero-section">
         <h1>Welcome to SS Robotics</h1>
-        <p>Where innovation meets precision. Discover our curated collection of cutting-edge automation products tailored for the future.</p>
+        <p>
+          Where innovation meets precision. Discover our curated collection of cutting-edge
+          automation products tailored for the future.
+        </p>
       </section>
 
       {/* Category-wise Products */}
       <section className="products-section">
         <h2>Explore Our Products</h2>
-        {Object.entries(groupedProducts).map(([category, items]) => (
-          <div key={category} className="category-section">
-            <h3 className="category-heading">{category}</h3>
-            <div className="product-list">
-              {items.map(p => {
-                const hasDiscount = parseFloat(p.discount) > 0 &&
-                  (!p.discountExpiresAt || new Date(p.discountExpiresAt) > new Date());
+        {Object.entries(groupedProducts).map(([category, items]) => {
+          const query = searchQueries[category] || "";
 
-                return (
-                  <div key={p._id} className="product-card">
-                    {hasDiscount && (
-                      <span className="discount-badge">
-                        {p.discount}% OFF
-                      </span>
-                    )}
-                    <img src={p.image} alt={p.name} />
-                    <h3>{p.name}</h3>
-                    <p>₹{p.price}</p>
-                    <Link to={`/product/${p._id}`}>
-                      <button>View</button>
-                    </Link>
-                  </div>
-                );
-              })}
+          const filteredItems = query
+            ? items.filter(p =>
+                p.name.toLowerCase().includes(query.toLowerCase())
+              )
+            : items;
+
+          // Show all, latest first
+          const displayedItems = filteredItems.slice().reverse();
+
+          return (
+            <div key={category} className="category-section">
+              <div className="category-header">
+                <h3 className="category-heading">
+                  {categoryLabels[category] || category}
+                </h3>
+                <input
+                  type="text"
+                  className="category-search"
+                  placeholder="Search in this category..."
+                  value={query}
+                  onChange={(e) => handleSearchChange(category, e.target.value)}
+                />
+              </div>
+
+              <div className="product-list">
+                {displayedItems.length > 0 ? (
+                  displayedItems.map(p => {
+                    const hasDiscount =
+                      parseFloat(p.discount) > 0 &&
+                      (!p.discountExpiresAt ||
+                        new Date(p.discountExpiresAt) > new Date());
+
+                    return (
+                      <div key={p._id} className="product-card">
+                        {hasDiscount && (
+                          <span className="discount-badge">{p.discount}% OFF</span>
+                        )}
+                        <img src={p.image} alt={p.name} referrerPolicy="no-referrer" />
+                        <h3>{p.name}</h3>
+                        <p>₹{p.price}</p>
+                        <Link to={`/product/${p._id}`}>
+                          <button>View</button>
+                        </Link>
+                      </div>
+                    );
+                  })
+                ) : (
+                  <p className="no-results">No products found in this category</p>
+                )}
+              </div>
             </div>
-          </div>
-        ))}
+          );
+        })}
       </section>
 
       {/* Offline Section */}
       <section className="offline-section">
         <h2>Visit Our Offline Store</h2>
-        <p>Our flagship store offers live demos, real-time product testing, and one-on-one guidance from our experts.</p>
-        <strong>📍 SS Robotics, 42 Tech Street, Sector 9, Robotics City, India – 202599</strong>
+        <p>
+          Our flagship store offers live demos, real-time product testing, and
+          one-on-one guidance from our experts.
+        </p>
+        <strong>📍 SS Robotics yadunandan nagar tifra bilaspur</strong>
       </section>
 
       <div style={{ marginTop: '5rem' }}>

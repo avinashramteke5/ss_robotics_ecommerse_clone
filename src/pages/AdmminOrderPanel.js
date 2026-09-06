@@ -31,7 +31,7 @@ export default function AdminOrderPanel() {
         }
       });
 
-      // ✅ Optimistically update frontend
+      //  Optimistically update frontend
       setOrders(prev =>
         prev.map(order =>
           order._id === orderId ? { ...order, status: newStatus } : order

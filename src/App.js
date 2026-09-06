@@ -62,6 +62,9 @@ import AdminOrderPanel from './pages/AdmminOrderPanel';
 import OrderTracker from './pages/Ordercustracker';
 import MyOrders from './pages/customerorder';
 import AdminPromoCodes from './components/AdminPromo';
+import AdminCategory from './pages/AdminCategory';
+import Search from './pages/Search';
+import CategoryPage from './pages/Category'; //  IMPORT Category PAGE
 
 function App() {
   const { darkMode } = useTheme(); //  Access darkMode
@@ -126,47 +129,60 @@ function App() {
               }
             />
             <Route
-              path='/admin/orders' element={
+              path="/admin/orders"
+              element={
                 <ProtectedRoute>
                   <AdminOrders />
                 </ProtectedRoute>
               }
             />
-
             <Route
-              path='/admin/banners' element={
+              path="/admin/banners"
+              element={
                 <ProtectedRoute>
                   <AdminBannerUploader />
                 </ProtectedRoute>
               }
             />
-
+            <Route path="/ordertracking/:orderId" element={<OrderTracking />} />
             <Route
-              path='/ordertracking/:orderId' element={
-                <OrderTracking />
-              }>
-            </Route>
-
-            <Route
-              path='/admin/orderupdate' element={
+              path="/admin/orderupdate"
+              element={
                 <ProtectedRoute>
                   <AdminOrderPanel />
                 </ProtectedRoute>
-              }>
-            </Route>
+              }
+            />
             <Route path="/myorders" element={<MyOrders />} />
             <Route path="/track/:orderId" element={<OrderTracker />} />
-
             <Route
-              path='/admin/promo' element={
+              path="/admin/promo"
+              element={
                 <ProtectedRoute>
                   <AdminPromoCodes />
                 </ProtectedRoute>
               }
-            >
-            </Route>
-          </Routes>
+            />
+            <Route
+              path="/admin/categories"
+              element={
+                <ProtectedRoute>
+                  <AdminCategory />
+                </ProtectedRoute>
+              }
+            />
+            <Route path="/search" element={<Search />} />
 
+            {/*  NEW CATEGORY PAGE ROUTE */}
+            <Route
+              path="/category/:name"
+              element={
+                <ProtectedRoute>
+                  <CategoryPage />
+                </ProtectedRoute>
+              }
+            />
+          </Routes>
         </Router>
       </BannerProvider>
     </div>

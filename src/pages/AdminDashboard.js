@@ -1,9 +1,3 @@
-// 
-
-//Above code contains code without disocunt 
-
-// ================================Below code contains with discount==================
-
 import React, { useEffect, useState, useContext } from 'react';
 import API from '../api/axios';
 import { AuthContext } from '../context/AuthContext';
@@ -23,7 +17,7 @@ export default function AdminDashboard() {
     stock: '',
     weightPerUnit: '',
     category: 'readymade',
-    discount: '' // ✅ Add discount field
+    discount: ''
   });
   const [editId, setEditId] = useState(null);
   const [editProduct, setEditProduct] = useState({});
@@ -31,27 +25,39 @@ export default function AdminDashboard() {
   const { darkMode } = useTheme();
   const navigate = useNavigate();
   const [accessGranted, setAccessGranted] = useState(localStorage.getItem('adminAccess') === 'true');
+  const [categories, setCategories] = useState([]);
 
-  const categories = ['readymade', 'projectscale', 'model', 'sensors', 'developmentboard', 'gearmotor', 'driver'];
+  const fetchCategories = async () => {
+    try {
+      const res = await API.get('/categories');
+      setCategories(res.data);
+    } catch (err) {
+      console.error("Failed to fetch the categories", err);
+    }
+  };
 
-  const categoryLabels = {
-    readymade: 'Readymade',
-    projectscale: 'Project Scale',
-    model: 'Model',
-    sensors: 'Sensors',
-    developmentboard: 'Development Board',
-    gearmotor: 'Gear Motor',
-    driver: 'Driver'
+  const fetchProducts = async () => {
+    try {
+      const res = await API.get('/products');
+      // 🔹 Sort so latest products appear first
+      const sorted = [...res.data].sort((a, b) => {
+        if (a.createdAt && b.createdAt) {
+          return new Date(b.createdAt) - new Date(a.createdAt);
+        }
+        return b._id.localeCompare(a._id);
+      });
+      setProducts(sorted);
+    } catch (err) {
+      console.error("Failed to fetch products", err);
+    }
   };
 
   useEffect(() => {
-    if (accessGranted) fetchProducts();
+    if (accessGranted) {
+      fetchProducts();
+      fetchCategories();
+    }
   }, [accessGranted]);
-
-  const fetchProducts = async () => {
-    const res = await API.get('/products');
-    setProducts(res.data);
-  };
 
   const handleCreate = async () => {
     try {
@@ -134,9 +140,10 @@ export default function AdminDashboard() {
     }
   };
 
-  useEffect(() => {
-    fetchProducts();
-  }, []);
+  const categoryLabels = categories.reduce((acc, curr) => {
+    acc[curr.name] = curr.label;
+    return acc;
+  }, {});
 
   if (!accessGranted) {
     return <AdminGate onAccessGranted={() => setAccessGranted(true)} />;
@@ -148,7 +155,7 @@ export default function AdminDashboard() {
 
       <div className="section">
         <h3>➕ Add Product</h3>
-        {['name', 'price', 'image', 'description', 'stock', 'weightPerUnit', 'discount'].map(field => (
+        {['name', 'price', 'image', 'stock', 'weightPerUnit', 'discount'].map(field => (
           <input
             key={field}
             placeholder={field}
@@ -156,12 +163,18 @@ export default function AdminDashboard() {
             onChange={e => setNewProduct({ ...newProduct, [field]: e.target.value })}
           />
         ))}
+        <textarea
+          placeholder="description"
+          value={newProduct.description}
+          onChange={e => setNewProduct({ ...newProduct, description: e.target.value })}
+          rows={4}
+        />
         <select
           value={newProduct.category}
           onChange={e => setNewProduct({ ...newProduct, category: e.target.value })}
         >
           {categories.map(cat => (
-            <option key={cat} value={cat}>{categoryLabels[cat]}</option>
+            <option key={cat.name} value={cat.name}>{cat.label}</option>
           ))}
         </select>
         <br />
@@ -204,7 +217,7 @@ export default function AdminDashboard() {
                   {editId === p._id
                     ? (
                       <select value={editProduct.category} onChange={e => setEditProduct({ ...editProduct, category: e.target.value })}>
-                        {categories.map(cat => <option key={cat} value={cat}>{categoryLabels[cat]}</option>)}
+                        {categories.map(cat => <option key={cat.name} value={cat.name}>{cat.label}</option>)}
                       </select>
                     )
                     : categoryLabels[p.category] || p.category}
@@ -217,7 +230,7 @@ export default function AdminDashboard() {
                 <td>
                   {editId === p._id
                     ? <input value={editProduct.image} onChange={e => setEditProduct({ ...editProduct, image: e.target.value })} />
-                    : <img src={p.image} alt={p.name} />}
+                    : <img src={p.image} alt={p.name} referrerPolicy="no-referrer" />}
                 </td>
                 <td>
                   {editId === p._id ? (

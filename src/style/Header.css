@@ -1,4 +1,4 @@
-/* src/style/Header.css */
+
 
 .header {
   width: 100%;
@@ -24,12 +24,13 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
 }
 
 .header-left {
   display: flex;
   align-items: center;
-  gap: 1.2rem; /* ✅ Added spacing between logo and hamburger */
+  gap: 1.2rem;
 }
 
 .logo {
@@ -37,7 +38,6 @@
   height: auto;
 }
 
-/* Hamburger menu icon */
 .hamburger {
   font-size: 1.8rem;
   background: none;
@@ -50,12 +50,13 @@
 /* Navigation links */
 .nav-links {
   display: flex;
-  gap: 1.5rem;
   align-items: center;
-  transition: all 0.3s ease-in-out;
-  width: 60%;
+  justify-content: center;
+  gap: 1.5rem;
+  flex-grow: 1;
+  flex-wrap: wrap;
   float: right;
-  margin: -75px -350px;
+  margin: -60px 0px;
 }
 
 .nav-links a,
@@ -76,29 +77,38 @@
   padding: 0.4rem 0.8rem;
   border-radius: 6px;
 }
-/* .hamburger {
-    display: block;
-    margin-left: 62%;
-    margin-top: -24%;
-  } */
+
+/* Responsive Styles */
 /* Responsive Styles */
 @media (max-width: 768px) {
   .hamburger {
     display: block;
-    margin-left: 86%;
-    margin-top: -35%;
+    margin-left: auto;
+    font-size: 2rem;
+    cursor: pointer;
+    z-index: 1101; /* keeps above nav */
   }
 
   .nav-links {
-    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    left: 0;
     width: 100%;
-    display: none;
-    margin-top: 1rem;
+    flex-direction: column;
+    align-items: center;
+    background: var(--bg-color, #fff);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+    border-radius: 0 0 10px 10px;
+    overflow: hidden;
+    max-height: 0;
+    opacity: 0;
+    transition: all 0.3s ease-in-out;
   }
 
   .nav-links.open {
-    display: flex;
-    margin: 15px 0px;
+    max-height: 500px; /* enough for all links */
+    opacity: 1;
+    padding: 1rem 0;
   }
 
   .nav-links a,
@@ -107,14 +117,23 @@
     width: 100%;
     text-align: center;
     padding: 0.75rem 0;
+    border-bottom: 1px solid var(--border, #ddd);
   }
-  .logo{
-    width: 80px;
+
+  .nav-links a:last-child,
+  .logout-btn:last-child,
+  .theme-toggle-btn:last-child {
+    border-bottom: none;
+  }
+
+  .logo {
+    width: 50px;
+    object-fit: contain;
   }
 }
 
 
-/* Header css continued with minor modifications */
+/* Dropdown */
 .dropdown {
   position: relative;
   display: inline-block;
@@ -147,4 +166,64 @@
 
 .dropdown-menu a:hover {
   background-color: #f0f0f0;
+}
+
+
+.header-content {
+  margin-bottom: 2rem;
+}
+
+
+.header-search {
+  display: flex;
+  align-items: center;
+  margin-left: 1rem;
+}
+
+.header-search input {
+  padding: 0.4rem 0.8rem;
+  border-radius: 6px 0 0 6px;
+  border: 1px solid #ccc;
+  font-size: 0.9rem;
+}
+
+.header-search button {
+  padding: 0.4rem 0.8rem;
+  border: none;
+  background: #007bff;
+  color: white;
+  border-radius: 0 6px 6px 0;
+  cursor: pointer;
+}
+
+.header-search button:hover {
+  background: #005dc0;
+}
+
+
+/* Mobile cart sticky bar */
+.mobile-cart-bar {
+  display: none;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background-color: #00aaff;
+  color: #fff;
+  font-weight: bold;
+  text-align: center;
+  padding: 0.8rem;
+  z-index: 9999;
+}
+
+.mobile-cart-bar a {
+  color: #fff;
+  text-decoration: none;
+  font-size: 1rem;
+}
+
+@media (max-width: 768px) {
+  .mobile-cart-bar {
+    display: block;
+  }
 }
