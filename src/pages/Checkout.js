@@ -218,8 +218,9 @@ export default function Checkout() {
 
       setInvoiceUrl(res.data.invoiceUrl);
       clearCart();
-      alert("✅ Order placed successfully! Invoice sent to your email.");
-      setTimeout(() => navigate('/'), 10000);
+      //alert("✅ Order placed successfully! Invoice sent to your email."); Mail failed due to google buddy....
+      alert("✅ Order placed successfully! Your invoice is ready to download.");
+      //setTimeout(() => navigate('/'), 10000); As the removal happened no more needed as of now ............
     } catch (err) {
       console.error("❌ Order failed", err);
       alert("Something went wrong. Try again.");
@@ -315,7 +316,7 @@ export default function Checkout() {
             {invoiceUrl && (
               <div className="invoice-section">
                 <a
-                  href={`http://31.97.226.122${invoiceUrl}`}
+                  href={invoiceUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   download

@@ -2,7 +2,6 @@ import React, { useContext } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { AuthContext } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
-import '../style/LandPage.css';
 import darkLogo from '../assests/SS_Robotic_Logo_2_dark_background.png';
 import lightLogo from '../assests/SS_Robotics_Logo_3_light_background.png';
 import Footer from '../components/Footer';

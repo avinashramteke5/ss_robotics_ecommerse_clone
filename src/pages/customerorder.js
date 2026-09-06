@@ -22,6 +22,38 @@ export default function MyOrders() {
     fetch();
   }, []);
 
+	// adding a new function buddy hello buddy ...............
+  const downloadInvoice = async (orderId) => {
+    try {
+      const response = await API.get(`/orders/${orderId}/invoice`, {
+        headers: {
+          Authorization: `Bearer ${localStorage.getItem('token')}`
+        },
+        responseType: 'blob'
+      });
+
+      const blob = new Blob([response.data], {
+        type: 'application/pdf'
+      });
+
+     const url = window.URL.createObjectURL(blob);
+
+     const link = document.createElement('a');
+     link.href = url;
+     link.download = `invoice-${orderId}.pdf`;
+
+     document.body.appendChild(link);
+     link.click();
+     link.remove();
+
+     window.URL.revokeObjectURL(url);
+
+   } catch (err) {
+     console.error('Invoice download failed:', err);
+     alert('Unable to download invoice. Please try again.');
+   }
+ };
+
   return (
     <div className="my-orders">
       <h2>📦 My Orders</h2>
@@ -40,10 +72,17 @@ export default function MyOrders() {
               <p><strong>Amount:</strong> ₹{order.amount}</p>
               <p><strong>Date:</strong> {new Date(order.createdAt).toLocaleDateString()}</p>
               <Link to={`/track/${order._id}`} className="track-link">🔍 Track Order</Link>
-            </div>
+	      //Download function add on
+	      <button
+		  type="button"
+		  className="invoice-download-btn"
+		  onClick={() => downloadInvoice(order._id)}
+	      >
+		  📄 Download Invoice
+	      </button>
+           </div>
           ))}
         </div>
       )}
-    </div>
-  );
+    </div> );
 }
