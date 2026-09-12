@@ -199,8 +199,8 @@ export default function AdminPromoCodes() {
         discountPercent: Number(qtyDiscount)
       });
       setQtyPromoCode('');
-      setQtyThreshold();
-      setQtyDiscount();
+      setQtyThreshold(''); //'' empty string passed by - rajan
+      setQtyDiscount('');
       fetchAllPromos();
     } catch (err) {
       console.error("❌ Failed to create quantity promo", err);
@@ -251,8 +251,8 @@ export default function AdminPromoCodes() {
     try {
       await API.post('/promo/cart-total-promos', payload);
       setCartPromoCode('');
-      setCartThreshold();
-      setCartDiscount();
+      setCartThreshold('');  //'' empty string passed by - rajan
+      setCartDiscount('');
       fetchAllPromos();
       console.log("Payload send", payload)
     } catch (err) {

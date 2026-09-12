@@ -171,7 +171,7 @@ import API from "../api/axios";
 import "../style/Header.css";
 import logoDark from "../assests/InvoiceLOGO.jpeg";
 import logoLight from "../assests/InvoiceLOGO.jpeg";
-
+import searchIcon from "../assests/searchLogo.png"; //by rajan
 const Header = () => {
   const { cart } = useCart();
   const { user, logout } = useContext(AuthContext);
@@ -248,52 +248,172 @@ const Header = () => {
   const cartTotalItems = cart.reduce((sum, item) => sum + item.qty, 0);
   const cartTotalPrice = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
 
+  // return (
+  //   <>
+  //     <header className={`header ${darkMode ? "dark" : "light"}`}>
+  //       <div className="header-content">
+  //         <div className="left-section">
+  //           <Link to="/" className="logo-link">
+  //             <img src={logo} alt="Logo" className="logo" />
+  //           </Link>
+  //           <div className="hamburger" onClick={toggleMenu}>
+  //             ☰
+  //           </div>
+  //         </div>
+
+  //         <nav className={`nav-links ${menuOpen ? "open" : ""}`}>
+  //           {/* Search bar */}
+  //           <form className="header-search" onSubmit={handleSearchSubmit}>
+  //             <input
+  //               type="text"
+  //               placeholder="Search products..."
+  //               value={searchQuery}
+  //               onChange={(e) => setSearchQuery(e.target.value)}
+  //             />
+  //             <button type="submit">Submit</button>
+  //           </form>
+
+  //           <Link to="/" onClick={closeAllMenus}>Home</Link>
+
+  //           {categories.length > 2 && (
+  //             <div className="dropdown" ref={categoryDropdownRef}>
+  //               <span
+  //                 className="dropdown-toggle"
+  //                 onClick={() => {
+  //                   setCategoryDropdownOpen((prev) => !prev);
+  //                   if (!categoryDropdownOpen) setAdminDropdownOpen(false); // close Admin if Categories opened
+  //                 }}
+  //               >
+  //                 Categories ⬇
+  //               </span>
+  //               {categoryDropdownOpen && (
+  //                 <div className="dropdown-menu">
+  //                   {categories.map((cat) => (
+  //                     <Link
+  //                       key={cat.name}
+  //                       to={`/category/${cat.name}`}
+  //                       onClick={closeAllMenus}
+  //                     >
+  //                       {cat.label}
+  //                     </Link>
+  //                   ))}
+  //                 </div>
+  //               )}
+  //             </div>
+  //           )}
+
+  //           {user?.role === "admin" && (
+  //             <div className="dropdown" ref={adminDropdownRef}>
+  //               <span
+  //                 className="dropdown-toggle"
+  //                 onClick={() => {
+  //                   setAdminDropdownOpen((prev) => !prev);
+  //                   if (!adminDropdownOpen) setCategoryDropdownOpen(false); // close Categories if Admin opened
+  //                 }}
+  //               >
+  //                 Admin ⬇
+  //               </span>
+  //               {adminDropdownOpen && (
+  //                 <div className="dropdown-menu">
+  //                   <Link to="/admindashboard" onClick={closeAllMenus}>
+  //                     Dashboard
+  //                   </Link>
+  //                   <Link to="/admin/orders" onClick={closeAllMenus}>
+  //                     Orders
+  //                   </Link>
+  //                   <Link to="/admin/orderupdate" onClick={closeAllMenus}>
+  //                     Order Update Panel
+  //                   </Link>
+  //                   <Link to="/admin/banners" onClick={closeAllMenus}>
+  //                     Banner Manager
+  //                   </Link>
+  //                   <Link to="/admin/promo" onClick={closeAllMenus}>
+  //                     Promo Management
+  //                   </Link>
+  //                   <Link to="/admin/categories" onClick={closeAllMenus}>
+  //                     Category Management
+  //                   </Link>
+  //                 </div>
+  //               )}
+  //             </div>
+  //           )}
+
+  //           <Link to="/cart" onClick={closeAllMenus}>
+  //             🛒 Cart ({cart.length})
+  //           </Link>
+  //           <Link to="/myorders" onClick={closeAllMenus}>📦 My Orders</Link>
+
+  //           {!user ? (
+  //             <>
+  //               <Link to="/login" onClick={closeAllMenus}>Login</Link>
+  //               <Link to="/register" onClick={closeAllMenus}>Register</Link>
+  //             </>
+  //           ) : (
+  //             <button onClick={handleLogout} className="logout-btn">Logout</button>
+  //           )}
+
+  //           <button className="theme-toggle-btn" onClick={toggleTheme}>
+  //             {darkMode ? "☀️" : "🌙"}
+  //           </button>
+  //         </nav>
+  //       </div>
+  //     </header>
+  // by rajan  below code
   return (
     <>
       <header className={`header ${darkMode ? "dark" : "light"}`}>
-        <div className="header-content">
-          <div className="left-section">
+        <div className="header-container-target">
+          {/* 1. Left Section: Logo & Brand Tagline */}
+          <div className="brand-section">
             <Link to="/" className="logo-link">
-              <img src={logo} alt="Logo" className="logo" />
+              <img src={logo} alt="Logo" className="header-logo" />
             </Link>
-            <div className="hamburger" onClick={toggleMenu}>
-              ☰
+            <div className="brand-text">
+              <h2 className="brand-title">SS Robotics</h2>
+              <span className="brand-subtitle">Smarter Automation. A Better Tomorrow.</span>
             </div>
+            <div className="hamburger" onClick={toggleMenu}>☰</div>
           </div>
 
-          <nav className={`nav-links ${menuOpen ? "open" : ""}`}>
-            {/* Search bar */}
-            <form className="header-search" onSubmit={handleSearchSubmit}>
-              <input
-                type="text"
-                placeholder="Search products..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-              />
-              <button type="submit">Submit</button>
-            </form>
+          {/* 2. Middle Section: Pill Search Bar */}
+          <form className="pill-search-form" onSubmit={handleSearchSubmit}>
+            <input
+              type="text"
+              placeholder="Search products..."
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className="pill-search-input"
+            />
+            {/* <button type="submit" className="pill-search-btn">🔍</button> */}
+            <button type="submit" className="pill-search-btn">
+              <img src={searchIcon} alt="Search" style={{ width: '14px', height: '14px', objectFit: 'contain' }} />
+            </button>
+            {/* by rajan */}
+          </form>
 
-            <Link to="/" onClick={closeAllMenus}>Home</Link>
-
-            {categories.length > 2 && (
+          {/* 3. Right Section: Navigation Links */}
+          <nav className={`target-nav-links ${menuOpen ? "open" : ""}`}>
+            {/* <Link to={user ? "/home" : "/"} onClick={closeAllMenus} className="nav-item">
+              Home
+            </Link> */}
+            <Link to={user ? "/" : "/land"} onClick={closeAllMenus} className="nav-item">
+              Home
+            </Link>
+            {categories.length > 0 && (
               <div className="dropdown" ref={categoryDropdownRef}>
                 <span
-                  className="dropdown-toggle"
+                  className="nav-item dropdown-toggle"
                   onClick={() => {
                     setCategoryDropdownOpen((prev) => !prev);
-                    if (!categoryDropdownOpen) setAdminDropdownOpen(false); // close Admin if Categories opened
+                    if (!categoryDropdownOpen) setAdminDropdownOpen(false);
                   }}
                 >
-                  Categories ⬇
+                  Categories ▾
                 </span>
                 {categoryDropdownOpen && (
                   <div className="dropdown-menu">
                     {categories.map((cat) => (
-                      <Link
-                        key={cat.name}
-                        to={`/category/${cat.name}`}
-                        onClick={closeAllMenus}
-                      >
+                      <Link key={cat.name} to={`/category/${cat.name}`} onClick={closeAllMenus}>
                         {cat.label}
                       </Link>
                     ))}
@@ -302,73 +422,56 @@ const Header = () => {
               </div>
             )}
 
-            {user?.role === "admin" && (
-              <div className="dropdown" ref={adminDropdownRef}>
-                <span
-                  className="dropdown-toggle"
-                  onClick={() => {
-                    setAdminDropdownOpen((prev) => !prev);
-                    if (!adminDropdownOpen) setCategoryDropdownOpen(false); // close Categories if Admin opened
-                  }}
-                >
-                  Admin ⬇
-                </span>
-                {adminDropdownOpen && (
-                  <div className="dropdown-menu">
-                    <Link to="/admindashboard" onClick={closeAllMenus}>
-                      Dashboard
-                    </Link>
-                    <Link to="/admin/orders" onClick={closeAllMenus}>
-                      Orders
-                    </Link>
-                    <Link to="/admin/orderupdate" onClick={closeAllMenus}>
-                      Order Update Panel
-                    </Link>
-                    <Link to="/admin/banners" onClick={closeAllMenus}>
-                      Banner Manager
-                    </Link>
-                    <Link to="/admin/promo" onClick={closeAllMenus}>
-                      Promo Management
-                    </Link>
-                    <Link to="/admin/categories" onClick={closeAllMenus}>
-                      Category Management
-                    </Link>
-                  </div>
-                )}
-              </div>
-            )}
-
-            <Link to="/cart" onClick={closeAllMenus}>
-              🛒 Cart ({cart.length})
+            <Link to="/cart" onClick={closeAllMenus} className="nav-item">
+              Cart ({cart.length})
             </Link>
-            <Link to="/myorders" onClick={closeAllMenus}>📦 My Orders</Link>
+            <Link to="/myorders" onClick={closeAllMenus} className="nav-item">
+              My Orders
+            </Link>
 
             {!user ? (
-              <>
-                <Link to="/login" onClick={closeAllMenus}>Login</Link>
-                <Link to="/register" onClick={closeAllMenus}>Register</Link>
-              </>
+              <div className="auth-nav-buttons">
+                <Link to="/login" onClick={closeAllMenus} className="nav-item login-link">
+                  Login
+                </Link>
+                <Link to="/register" onClick={closeAllMenus} className="register-pill-btn">
+                  Register
+                </Link>
+              </div>
             ) : (
               <button onClick={handleLogout} className="logout-btn">Logout</button>
             )}
 
-            <button className="theme-toggle-btn" onClick={toggleTheme}>
+            {/* <button className="theme-toggle-btn" onClick={toggleTheme}>
               {darkMode ? "☀️" : "🌙"}
-            </button>
+            </button> */}
+            <div
+              className={`theme-toggle-switch ${darkMode ? 'dark' : 'light'}`}
+              onClick={toggleTheme}
+              title={darkMode ? "Switch to Light Mode" : "Switch to Dark Mode"}
+            >
+              <div className="switch-knob">
+                {darkMode ? '🌙' : '☀️'}
+              </div>
+              {/* by rajan , just above */}
+            </div>
           </nav>
         </div>
       </header>
+      {/* by rajan */}
 
       {/* Mobile cart bar */}
-      {cart.length > 0 && (
-        <div className="mobile-cart-bar">
-          <Link to="/cart">
-            🛒 Cart ({cart.length})
-          </Link>
-        </div>
-      )}
+      {
+        cart.length > 0 && (
+          <div className="mobile-cart-bar">
+            <Link to="/cart">
+              Cart ({cart.length})
+            </Link>
+          </div>
+        )
+      }
     </>
   );
 };
-
+// by rajan
 export default Header;

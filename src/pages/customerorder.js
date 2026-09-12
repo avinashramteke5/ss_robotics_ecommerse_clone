@@ -72,7 +72,7 @@ export default function MyOrders() {
               <p><strong>Amount:</strong> ₹{order.amount}</p>
               <p><strong>Date:</strong> {new Date(order.createdAt).toLocaleDateString()}</p>
               <Link to={`/track/${order._id}`} className="track-link">🔍 Track Order</Link>
-	      //Download function add on
+	      {/* Download function add on - by rajan (react comment formate*/}
 	      <button
 		  type="button"
 		  className="invoice-download-btn"

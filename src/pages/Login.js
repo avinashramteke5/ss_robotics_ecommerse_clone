@@ -10,7 +10,8 @@ export default function Login() {
   const { login } = useContext(AuthContext);
   const { darkMode } = useTheme();
   const [form, setForm] = useState({ email: '', password: '' });
-  const [error, setError] = useState('');
+  // const [error, setError] = useState(''); by rajan
+  const [errorModal, setErrorModal] = useState({ show: false, message: '' }); // invalid credintial
   const navigate = useNavigate();
 
   const handleSubmit = async (e) => {
@@ -20,9 +21,15 @@ export default function Login() {
       localStorage.setItem('token', res.data.token);
       login(res.data.user);
       navigate('/');
+      // } catch (err) {
+      //   setError(err.response?.data?.error || 'Login failed');
+      // }
     } catch (err) {
-      setError(err.response?.data?.error || 'Login failed');
-    }
+      setErrorModal({
+        show: true,
+        message: err.response?.data?.error || 'Invalid Email or Password. Please check your credentials and try again!'
+      });
+    }      // by rajan
   };
 
   return (
@@ -46,7 +53,50 @@ export default function Login() {
           />
           <button type="submit">Login</button>
         </form>
-        {error && <p className="error">{error}</p>}
+        {/* {error && <p className="error">{error}</p>} - by rajan */}
+        {/* Attractive Login Error Modal Popup */}
+        {errorModal.show && (
+          <div style={{
+            position: 'fixed', top: 0, left: 0, right: 0, bottom: 0,
+            backgroundColor: 'rgba(0, 0, 0, 0.75)',
+            display: 'flex', justifyContent: 'center', alignItems: 'center',
+            zIndex: 3000, backdropFilter: 'blur(3px)'
+          }}>
+            <div style={{
+              backgroundColor: darkMode ? '#111926' : '#FFFFFF',
+              color: darkMode ? '#FFFFFF' : '#222222',
+              padding: '2rem',
+              borderRadius: '16px',
+              maxWidth: '380px',
+              width: '85%',
+              textAlign: 'center',
+              boxShadow: '0 10px 30px rgba(239, 68, 68, 0.3)',
+              border: '2px solid #EF4444'
+            }}>
+              <div style={{ fontSize: '2.8rem', marginBottom: '0.5rem' }}>❌</div>
+              <h3 style={{ color: '#EF4444', marginBottom: '0.4rem', fontSize: '1.4rem' }}>Login Failed</h3>
+              <p style={{ opacity: 0.9, marginBottom: '1.5rem', fontSize: '0.92rem', lineHeight: '1.4' }}>
+                {errorModal.message}
+              </p>
+              <button
+                onClick={() => setErrorModal({ show: false, message: '' })}
+                style={{
+                  backgroundColor: '#EF4444',
+                  color: '#FFFFFF',
+                  border: 'none',
+                  padding: '0.65rem 1.8rem',
+                  borderRadius: '8px',
+                  fontWeight: 'bold',
+                  cursor: 'pointer',
+                  fontSize: '0.9rem'
+                }}
+              >
+                Try Again
+              </button>
+            </div>
+          </div>
+        )}
+        {/* above code - by rajan  */}
       </div>
 
       {/* footer spaced from content */}

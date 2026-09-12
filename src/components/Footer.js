@@ -1,25 +1,35 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { useTheme } from '../context/ThemeContext';
 import '../style/Footer.css';
+//  Add Image Imports:
+import fbLogo from '../assests/facebookLogo.png';
+import instaLogo from '../assests/instaLogo.png';
+import ytLogo from '../assests/youtubeLogo.png';
+import brandLogo from '../assests/InvoiceLOGO.jpeg';
 
 const Footer = () => {
-  const { darkMode } = useTheme();
-
   return (
-    <footer className={`footer ${darkMode ? 'dark' : 'light'}`}>
-      <div className="footer-container">
-        <div className="footer-section about">
-          <h2>SS Robotics</h2>
-          <p>
-            Bridging innovation with automation. At SS Robotics, we deliver both online
-            and offline excellence in hardware and automation solutions.
-          </p>
+    <footer className="footer-target">
+      <div className="footer-target-container">
+
+        {/* Col 1: Brand Info */}
+        <div className="footer-col">
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '0.8rem' }}>
+            <img
+              src={brandLogo}
+              alt="SS Robotics Logo"
+              style={{ width: '32px', height: '32px', objectFit: 'cover', borderRadius: '8px' }}
+            />
+            <h3 className="footer-brand-title" style={{ margin: 0 }}>SS Robotics</h3>
+          </div>
+          <p className="footer-brand-sub">Bridging innovation with automation. At SS Robotics, we deliver both online
+            and offline excellence in hardware and automation solutions.</p>
         </div>
 
-        <div className="footer-section links">
-          <h3>Quick Links</h3>
-          <ul>
+        {/* Col 2: Quick Links */}
+        <div className="footer-col">
+          <h4 className="footer-col-title">Quick Links</h4>
+          <ul className="footer-links-list">
             <li><Link to="/">Home</Link></li>
             <li><Link to="/cart">Cart</Link></li>
             <li><Link to="/register">Register</Link></li>
@@ -27,14 +37,55 @@ const Footer = () => {
           </ul>
         </div>
 
-        <div className="footer-section contact">
-          <h3>Contact</h3>
-          <p>📍 SS Robotics yadunandan nagar tifra bilaspur</p>
-          <p>📞 +91 88188 87990</p>
-          <p>✉️ ssrobotics.2002@gmail.com</p>
+        {/* Col 3: Contact Info */}
+        <div className="footer-col">
+          <h4 className="footer-col-title">Contact</h4>
+          <div className="footer-contact-item">
+            <span>📍</span>
+            <span>SS Robotics, Yadunandan nagar tifra bilaspur</span>
+          </div>
+          <div className="footer-contact-item">
+            <span>📞</span>
+            <span>+91 88188 87990</span>
+          </div>
+          <div className="footer-contact-item">
+            <span>✉️</span>
+            <span>ssrobotics.2002@gmail.com</span>
+          </div>
         </div>
+
+        {/* Col 4: Follow Us Social Media */}
+        <div className="footer-col">
+          <h4 className="footer-col-title">Follow Us</h4>
+          {/* <div className="footer-social-icons">
+            <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" className="social-icon-btn">
+              🌐
+            </a>
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="social-icon-btn">
+              📷
+            </a>
+            <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" className="social-icon-btn">
+              🎥
+            </a>
+          </div> */}
+          <div className="footer-social-icons">
+            <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" className="social-icon-btn">
+              <img src={fbLogo} alt="Facebook" style={{ width: '20px', height: '20px', objectFit: 'contain' }} />
+            </a>
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="social-icon-btn">
+              <img src={instaLogo} alt="Instagram" style={{ width: '20px', height: '20px', objectFit: 'contain' }} />
+            </a>
+            {/* <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" className="social-icon-btn">
+              <img src={ytLogo} alt="YouTube" style={{ width: '20px', height: '20px', objectFit: 'contain' }} />
+            </a> */}
+            {/* for future implementation - by rajan */}
+          </div>
+        </div>
+
       </div>
-      <div className="footer-bottom">
+
+      {/* Copyright Bar */}
+      <div className="footer-bottom-bar">
         <p>&copy; {new Date().getFullYear()} SS Robotics. All rights reserved.</p>
       </div>
     </footer>

@@ -13,7 +13,7 @@ import {
   faCheckCircle
 } from '@fortawesome/free-solid-svg-icons';
 
-const socket = io();
+const socket = io('http://31.97.226.122'); //by rajan - io me backend link
 
 const statusIcons = {
   Placed: faBoxOpen,
