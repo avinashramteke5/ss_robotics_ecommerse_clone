@@ -473,3 +473,77 @@
   font-size: 0.75rem;
   color: #64748B;
 }
+
+
+/* Mobile Responsive Styles for Landing Page */
+
+@media (max-width: 768px) {
+  /* 1. Hero Banner Stacked (Top to Bottom) */
+  .target-hero-card {
+    flex-direction: column;
+    padding: 2rem 1.2rem;
+    text-align: center;
+    gap: 1.8rem;
+  }
+
+  .hero-left-content {
+    max-width: 100%;
+  }
+
+  .hero-main-title {
+    font-size: 1.85rem; /* Mobile screen ke liye balanced title */
+    line-height: 1.25;
+  }
+
+  .hero-main-sub {
+    font-size: 0.9rem;
+    margin-bottom: 1.4rem;
+  }
+
+  .hero-right-graphic {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+  }
+
+  .hero-right-graphic img {
+    max-width: 240px !important;
+    height: auto !important;
+  }
+
+  /* 2. Feature Strip Grid (Mobile par 2 Columns) */
+  .features-strip-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.8rem;
+  }
+
+  .feature-strip-item {
+    padding: 0.8rem;
+  }
+
+  .feature-item-text h4 {
+    font-size: 0.82rem;
+  }
+
+  .feature-item-text p {
+    font-size: 0.72rem;
+  }
+
+  /* 3. Trust Strip Bar (Mobile par 2 Columns) */
+  .trust-strip-bar {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    padding: 1.1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  /* Chhote mobile screens (< 480px) ke liye 1 Column */
+  .features-strip-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .trust-strip-bar {
+    grid-template-columns: 1fr;
+  }
+}
