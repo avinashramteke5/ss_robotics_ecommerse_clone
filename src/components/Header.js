@@ -399,6 +399,43 @@ const Header = () => {
             <Link to={user ? "/" : "/land"} onClick={closeAllMenus} className="nav-item">
               Home
             </Link>
+            {/*  Admin Menu Dropdown (Only visible if logged in user has role === 'admin') */}
+            {user?.role === "admin" && (
+              <div className="dropdown" ref={adminDropdownRef}>
+                <span
+                  className="nav-item dropdown-toggle"
+                  onClick={() => {
+                    setAdminDropdownOpen((prev) => !prev);
+                    if (!adminDropdownOpen) setCategoryDropdownOpen(false); // Close category dropdown if admin opens
+                  }}
+                >
+                  Admin ▾
+                </span>
+
+                {adminDropdownOpen && (
+                  <div className="dropdown-menu">
+                    <Link to="/admindashboard" onClick={closeAllMenus}>
+                      Dashboard
+                    </Link>
+                    <Link to="/admin/orders" onClick={closeAllMenus}>
+                      Orders
+                    </Link>
+                    <Link to="/admin/orderupdate" onClick={closeAllMenus}>
+                      Order Update Panel
+                    </Link>
+                    <Link to="/admin/banners" onClick={closeAllMenus}>
+                      Banner Manager
+                    </Link>
+                    <Link to="/admin/promo" onClick={closeAllMenus}>
+                      Promo Management
+                    </Link>
+                    <Link to="/admin/categories" onClick={closeAllMenus}>
+                      Category Management
+                    </Link>
+                  </div>
+                )}
+              </div>
+            )}
             {categories.length > 0 && (
               <div className="dropdown" ref={categoryDropdownRef}>
                 <span
