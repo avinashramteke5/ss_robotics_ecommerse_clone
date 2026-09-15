@@ -2,7 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import '../style/Footer.css';
 //  Add Image Imports:
-import fbLogo from '../assests/facebookLogo.png';
+// import fbLogo from '../assests/facebookLogo.png';
 import instaLogo from '../assests/instaLogo.png';
 import ytLogo from '../assests/youtubeLogo.png';
 import brandLogo from '../assests/InvoiceLOGO.jpeg';
@@ -69,15 +69,15 @@ const Footer = () => {
             </a>
           </div> */}
           <div className="footer-social-icons">
-            <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" className="social-icon-btn">
+            {/* <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" className="social-icon-btn">
               <img src={fbLogo} alt="Facebook" style={{ width: '20px', height: '20px', objectFit: 'contain' }} />
-            </a>
-            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="social-icon-btn">
+            </a> */}
+            <a href="https://www.instagram.com/robotics_with_syamantak?utm_source=qr&stkn=eW5qbjZrbDhwazF4" target="_blank" rel="noopener noreferrer" className="social-icon-btn">
               <img src={instaLogo} alt="Instagram" style={{ width: '20px', height: '20px', objectFit: 'contain' }} />
             </a>
-            {/* <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" className="social-icon-btn">
+            <a href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" className="social-icon-btn">
               <img src={ytLogo} alt="YouTube" style={{ width: '20px', height: '20px', objectFit: 'contain' }} />
-            </a> */}
+            </a>
             {/* for future implementation - by rajan */}
           </div>
         </div>

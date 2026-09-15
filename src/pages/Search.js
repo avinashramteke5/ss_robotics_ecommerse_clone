@@ -31,6 +31,16 @@ export default function Search() {
   }, []);
 
   // filter when query changes
+  // useEffect(() => {
+  //   if (query.trim()) {
+  //     const filtered = allProducts.filter((item) =>
+  //       item.name.toLowerCase().includes(query.toLowerCase())
+  //     );
+  //     setResults(filtered);
+  //   } else {
+  //     setResults([]);
+  //   }
+  // }, [query, allProducts]);
   useEffect(() => {
     if (query.trim()) {
       const filtered = allProducts.filter((item) =>
@@ -38,15 +48,16 @@ export default function Search() {
       );
       setResults(filtered);
     } else {
-      setResults([]);
+      setResults(allProducts); // Show all products when query is empty!
     }
   }, [query, allProducts]);
+
 
   return (
     <div className="search-container">
       <input
         type="text"
-        placeholder="🔍 Search for products..."
+        placeholder=" Search for products..."
         value={query}
         onChange={(e) => setQuery(e.target.value)}
         className="search-input"

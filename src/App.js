@@ -96,7 +96,10 @@ function App() {
             <Route path="/land" element={<Land />} />
             <Route path="/login" element={<Login />} />
             <Route path="/register" element={<Register />} />
-            <Route
+            <Route path="/product/:id" element={<ProductDetail />} />
+            <Route path="/cart" element={<Cart />} />
+            {/* by rajan */}
+            {/* <Route
               path="/product/:id"
               element={
                 <ProtectedRoute>
@@ -111,7 +114,8 @@ function App() {
                   <Cart />
                 </ProtectedRoute>
               }
-            />
+            /> - by rajan ( for accesing products by users without logging in */}
+
             <Route
               path="/checkout"
               element={

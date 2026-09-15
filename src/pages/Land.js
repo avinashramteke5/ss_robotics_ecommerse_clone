@@ -26,13 +26,16 @@ export default function Land() {
     fetchProducts();
   }, []);
 
+  // const handleProductClick = (productId) => {
+  //   if (user) {
+  //     navigate(`/product/${productId}`);
+  //   } else {
+  //     setShowModal(true);
+  //   }
+  // };
   const handleProductClick = (productId) => {
-    if (user) {
-      navigate(`/product/${productId}`);
-    } else {
-      setShowModal(true);
-    }
-  };
+    navigate(`/product/${productId}`);
+  }; // by rajan - products won't check for users signin 
 
   return (
     <div className={`land-page-target ${darkMode ? 'dark' : 'light'}`}>
@@ -49,12 +52,27 @@ export default function Land() {
             <p className="hero-main-sub">
               Discover premium sensors, microcontroller modules, and DIY engineering tools delivered directly to your doorstep.
             </p>
-            <button
+            {/* <button
               className="hero-cta-btn"
               onClick={() => navigate(user ? '/' : '/register')}
             >
               Explore Full Catalog ➔
+            </button> */}
+
+            {/*  niche prod section me le jane ke liye - by rajan */}
+            <button
+              className="hero-cta-btn"
+              onClick={() => {
+                const productSection = document.querySelector('.products-carousel-wrapper');
+                if (productSection) {
+                  productSection.scrollIntoView({ behavior: 'smooth' });
+                }
+              }}
+            >
+              Explore Full Catalog ➔
             </button>
+
+
           </div>
 
           {/* <div className="hero-right-graphic">
@@ -68,7 +86,7 @@ export default function Land() {
               maxWidth: '300px'
             }}>
               {/* 🖼️ Official Brand Logo Image */}
-              {/* <img
+          {/* <img
                 src={logoImg}
                 alt="SS Robotics Logo"
                 style={{
@@ -88,10 +106,10 @@ export default function Land() {
               </p>
             </div>
           </div> */}
-                    <div className="hero-right-graphic">
-            <img 
-              src={logoImg} 
-              alt="SS Robotics Brand Logo" 
+          <div className="hero-right-graphic">
+            <img
+              src={logoImg}
+              alt="SS Robotics Brand Logo"
               style={{
                 width: '100%',
                 maxWidth: '340px',
@@ -110,7 +128,11 @@ export default function Land() {
         {/* 2. 🟦 Products Carousel (JUST BELOW HERO BOX) */}
         <section className="products-carousel-wrapper">
           <div className="section-header-row" style={{ justifyContent: 'flex-end', marginBottom: '0.8rem' }}>
-            <Link to={user ? "/home" : "/register"} className="view-all-link">
+            {/* <Link to={user ? "/home" : "/register"} className="view-all-link">
+              View All Products ➔
+            </Link> */}
+            {/* by rajan - view me click krne se jaha prod listed hai waha(search.js) redirect */}
+            <Link to="/search" className="view-all-link">
               View All Products ➔
             </Link>
           </div>

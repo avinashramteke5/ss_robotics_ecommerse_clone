@@ -274,17 +274,19 @@
 
 
 // =================================== Code updated with the discount logic correction ======================================
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useContext } from 'react'; //added useContext - by rajan
 import { useCart } from '../context/CartContext';
 import { Link, useNavigate } from 'react-router-dom';
 import Footer from '../components/Footer';
 import '../style/Cart.css';
 import { useTheme } from '../context/ThemeContext';
+import { AuthContext } from '../context/AuthContext'; //by rajan
 
 export default function Cart() {
   const { cart, removeFromCart, updateQty } = useCart();
   const { darkMode } = useTheme();
   const navigate = useNavigate();
+  const { user } = useContext(AuthContext); //by - rajan
 
   // Local state to handle input strings
   const [qtyInputs, setQtyInputs] = useState({});
@@ -296,6 +298,17 @@ export default function Cart() {
     });
     setQtyInputs(initialInputs);
   }, [cart]);
+
+
+  const handleCheckout = () => {
+    if (!user) {
+      // Redirect guest users to register / login
+      navigate('/register');
+    } else {
+      navigate('/checkout');
+    }
+  };
+
 
   const handleQtyChange = (id, value, stock) => {
     if (value === "") {
@@ -329,7 +342,7 @@ export default function Cart() {
   if (cart.length === 0) {
     return (
       <div className={`cart-page ${darkMode ? 'dark' : 'light'}`}>
-        <h2>🛒 Your cart is empty.</h2>
+        <h2> Your cart is empty.</h2>
         <Link to="/" style={{ color: '#00aaff', textDecoration: 'underline' }}>Shop now</Link>
         <Footer />
       </div>
@@ -338,7 +351,7 @@ export default function Cart() {
 
   return (
     <div className={`cart-page ${darkMode ? 'dark' : 'light'}`}>
-      <h1>🛍️ Your Cart</h1>
+      <h1> Your Cart</h1>
       <table className="cart-table">
         <thead>
           <tr>
@@ -374,7 +387,7 @@ export default function Cart() {
                 <td>{weight}g</td>
                 <td>₹{totalPrice.toFixed(2)}</td>
                 <td>
-                  <button className="cart-remove-btn" onClick={() => removeFromCart(item._id)}>❌ Remove</button>
+                  <button className="cart-remove-btn" onClick={() => removeFromCart(item._id)}> Remove</button>
                 </td>
               </tr>
             );
@@ -392,10 +405,14 @@ export default function Cart() {
         <p><strong>Subtotal:</strong> ₹{subtotal.toFixed(2)}</p>
         <h2>Total Amount: ₹{total.toFixed(2)}</h2>
       </div>
-
-      <button className="checkout-btn" onClick={() => navigate('/checkout')}>
-        🚀 Proceed to Checkout
+      {/* <button className="checkout-btn" onClick={() => navigate('/checkout')}>
+         Proceed to Checkout
+      </button> */}
+      <button className="checkout-btn" onClick={handleCheckout}>
+         Proceed to Checkout
       </button>
+      {/* by rajan */}
+
 
       <div style={{ marginTop: '5rem' }}>
         <Footer />
@@ -418,7 +435,7 @@ export default function Cart() {
 //   const { darkMode } = useTheme();
 //   const navigate = useNavigate();
 
-//   // Shipping logic: 2kg or more -> 200, else normal tiers, i know its tiring but comeon man! let's do it 
+//   // Shipping logic: 2kg or more -> 200, else normal tiers, i know its tiring but comeon man! let's do it
 //   const calculateShipping = (weight) => {
 //     if (weight <= 500) return 200;
 //     if (weight <= 1000) return 400;
