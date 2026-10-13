@@ -124,7 +124,7 @@ function App() {
                 </ProtectedRoute>
               }
             />
-            <Route
+            <Route 
               path="/admindashboard"
               element={
                 <ProtectedRoute>

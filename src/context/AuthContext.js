@@ -1,4 +1,5 @@
 import { createContext, useState, useEffect } from 'react';
+import { googleLogout } from '@react-oauth/google';
 
 export const AuthContext = createContext();
 
@@ -14,7 +15,9 @@ export const AuthProvider = ({ children }) => {
   };
 
   const logout = () => {
+    googleLogout(); // Google session clean up
     localStorage.removeItem('user');
+    localStorage.removeItem('token');
     setUser(null);
   };
 

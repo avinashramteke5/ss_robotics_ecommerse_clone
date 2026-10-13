@@ -6,9 +6,11 @@ import { AuthProvider } from './context/AuthContext';
 import reportWebVitals from './reportWebVitals';
 import { CartProvider } from './context/CartContext';
 import { ThemeProvider } from './context/ThemeContext';
+import { GoogleOAuthProvider } from '@react-oauth/google'; //adding google auth - by rajan
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
   <React.StrictMode>
+    <GoogleOAuthProvider clientId={process.env.REACT_APP_GOOGLE_CLIENT_ID}>
     <AuthProvider>
       <CartProvider>
         <ThemeProvider>
@@ -16,7 +18,7 @@ root.render(
         </ThemeProvider>
       </CartProvider>
     </AuthProvider>
-    
+    </GoogleOAuthProvider>
   </React.StrictMode>
 );
 

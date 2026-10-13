@@ -5,6 +5,7 @@ import { useNavigate } from 'react-router-dom';
 import Footer from '../components/Footer';
 import { useTheme } from '../context/ThemeContext';
 import '../style/login.css';
+import { GoogleLogin } from '@react-oauth/google';
 
 export default function Login() {
   const { login } = useContext(AuthContext);
@@ -32,6 +33,34 @@ export default function Login() {
     }      // by rajan
   };
 
+  const handleGoogleSuccess = async (credentialResponse) => {
+    try {
+      //  JWT token by Google 
+      const res = await API.post('/auth/google', {
+        token: credentialResponse.credential
+      });
+
+      // Backend verify karke apna token aur user bhejta hai
+      localStorage.setItem('token', res.data.token);
+      login(res.data.user);
+      navigate('/');
+    } catch (err) {
+      console.error("Google Login Error", err);
+      setErrorModal({
+        show: true,
+        message: err.response?.data?.error || 'Google Login failed. Please try again!'
+      });
+    }
+  };
+
+  const handleGoogleError = () => {
+    setErrorModal({
+      show: true,
+      message: 'Google Sign-In was unsuccessful. Try again!'
+    });
+  };
+  // by - rajan 
+
   return (
     <div className={`login-page ${darkMode ? 'dark' : 'light'}`}>
       <div className="login-card">
@@ -55,6 +84,18 @@ export default function Login() {
         </form>
         {/* {error && <p className="error">{error}</p>} - by rajan */}
         {/* Attractive Login Error Modal Popup */}
+
+        {/* google sign in button */}
+        <div style={{ marginTop: '1rem', display: 'flex', justifyContent: 'center' }}>
+          <GoogleLogin
+            onSuccess={handleGoogleSuccess}
+            onError={handleGoogleError}
+            theme={darkMode ? 'filled_black' : 'outline'}
+            shape="pill"
+          />
+        </div>
+        {/* by rajan */}
+
         {errorModal.show && (
           <div style={{
             position: 'fixed', top: 0, left: 0, right: 0, bottom: 0,
